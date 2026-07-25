@@ -1,26 +1,27 @@
 plugins {
-    id 'com.android.library'
+    id "com.android.library"
 }
 
 android {
-    namespace 'org.renpy.renpyiap'
+    namespace = "org.renpy.renpyiap"
 
-    compileSdkVersion 36
+    compileSdkVersion = "android-37"
 
     defaultConfig {
         minSdkVersion 21
-        targetSdkVersion 36
-        versionCode 1
-        versionName "1.0"
+    }
+    lint {
+        targetSdk 37
+    }
+    testOptions {
+        targetSdk 37
     }
 
 }
 
 dependencies {
-    implementation 'com.google.android.play:review:2.0.2'
-
-    implementation files('libs/in-app-purchasing-2.0.76.jar')
-    implementation 'com.android.billingclient:billing:8.0.0'
-
-    implementation project (':renpyandroid')
+    implementation "com.google.android.play:review:2.0.2"
+    implementation "com.amazon.device:amazon-appstore-sdk:3.0.9"
+    implementation "com.android.billingclient:billing:9.1.0"
+    implementation project(":renpyandroid")
 }

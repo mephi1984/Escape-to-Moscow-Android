@@ -1,17 +1,14 @@
 plugins {
-    id 'com.android.library'
+    id "com.android.library"
 }
 
 android {
-    namespace 'org.renpy.android'
+    namespace = "org.renpy.android"
 
-    compileSdkVersion 36
+    compileSdkVersion = "android-37"
 
     defaultConfig {
         minSdkVersion 21
-        targetSdkVersion 36
-        versionCode 1
-        versionName "1.0"
 
     }
 
@@ -20,6 +17,7 @@ android {
             minifyEnabled false
             packaging {
                 jniLibs {
+                    useLegacyPackaging = true
                     keepDebugSymbols = [ "**/*.so" ]
                 }
             }
@@ -29,20 +27,27 @@ android {
             minifyEnabled false
             packaging {
                 jniLibs {
+                    useLegacyPackaging = true
                     keepDebugSymbols = [ "**/*.so" ]
                 }
             }
         }
     }
+    lint {
+        targetSdk 36
+    }
+    testOptions {
+        targetSdk 36
+    }
 }
 
 
 dependencies {
-    api 'com.google.android.play:asset-delivery:2.3.0'
+    api "com.google.android.play:asset-delivery:2.3.0"
+    implementation 'com.google.android.play:age-signals:0.0.3'
 
-    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.0"
-    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.0"
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.2.20"
     implementation "androidx.activity:activity:1.11.0"
-    implementation 'org.slf4j:slf4j-api:2.0.17'
-    implementation 'uk.uuid.slf4j:slf4j-android:2.0.17-0'
+    implementation "org.slf4j:slf4j-api:2.0.17-0"
+    implementation "uk.uuid.slf4j:slf4j-android:2.0.17-0"
 }
