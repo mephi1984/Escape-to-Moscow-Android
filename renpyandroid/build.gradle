@@ -1,37 +1,53 @@
-apply plugin: 'com.android.library'
+plugins {
+    id "com.android.library"
+}
 
 android {
-    compileSdkVersion 29
+    namespace = "org.renpy.android"
 
-
+    compileSdkVersion = "android-37"
 
     defaultConfig {
-        minSdkVersion 19
-        targetSdkVersion 29
-        versionCode 1
-        versionName "1.0"
+        minSdkVersion 21
 
     }
 
     buildTypes {
+        debug {
+            minifyEnabled false
+            packaging {
+                jniLibs {
+                    useLegacyPackaging = true
+                    keepDebugSymbols = [ "**/*.so" ]
+                }
+            }
+        }
+
         release {
             minifyEnabled false
+            packaging {
+                jniLibs {
+                    useLegacyPackaging = true
+                    keepDebugSymbols = [ "**/*.so" ]
+                }
+            }
         }
     }
-
+    lint {
+        targetSdk 36
+    }
+    testOptions {
+        targetSdk 36
+    }
 }
 
+
 dependencies {
-    implementation files('libs/in-app-purchasing-2.0.76.jar')
+    api "com.google.android.play:asset-delivery:2.3.0"
+    implementation 'com.google.android.play:age-signals:0.0.3'
 
-    //noinspection GradleCompatible
-    implementation 'com.android.support:appcompat-v7:28+'
-
-    implementation 'org.slf4j:slf4j-api:1.7.25'
-    implementation 'uk.uuid.slf4j:slf4j-android:1.7.25-1'
-
-    implementation 'com.danikula.expansion:expansion:1.3.4@aar'
-    implementation 'com.danikula.expansion:license:1.7.0@aar'
-    implementation 'com.danikula.expansion:zip:1.2.1@aar'
-
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.2.20"
+    implementation "androidx.activity:activity:1.11.0"
+    implementation "org.slf4j:slf4j-api:2.0.17-0"
+    implementation "uk.uuid.slf4j:slf4j-android:2.0.17-0"
 }
